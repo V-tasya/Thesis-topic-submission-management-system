@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska - Edytuj grupę</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <style>
+        .form-container {
+            background-color: #eee;
+            padding: 20px;
+            border: 1px solid #999;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: normal;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px;
+            border: 1px solid #999;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .form-group input[type="number"] {
+            max-width: 150px;
+        }
+        .form-group textarea {
+            max-width: 100%;
+            resize: vertical;
+        }
+        .buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        .btn-submit {
+            padding: 10px 25px;
+            background-color: #fff;
+            border: 2px solid #c00;
+            color: #c00;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-cancel {
+            padding: 10px 25px;
+            background-color: #fff;
+            border: 1px solid #999;
+            color: #333;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .btn-submit:hover {
+            background-color: #fff5f5;
+        }
+        .btn-cancel:hover {
+            background-color: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a th:href="@{/prodziekan/grupy}">Grupy zajęciowe</a>
+            <a href="#">Moje konto</a>
+            <a th:href="@{/logout}">Wyloguj</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2 style="font-style: italic;">Edytuj grupę:</h2>
+
+        <form th:action="@{/prodziekan/grupy/{id}/edit(id=${grupa.id})}" method="post" class="form-container">
+
+            <div class="form-group">
+                <label>Numer grupy:</label>
+                <input type="number" name="numerGrupy" th:value="${grupa.numerGrupy}" required min="1">
+            </div>
+
+            <div class="form-group">
+                <label>Maksymalna liczba studentów:</label>
+                <input type="number" name="liczbaStudentow" th:value="${grupa.liczbaStudentow}" required min="1">
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="btn-submit">Zapisz zmiany</button>
+                <a th:href="@{/prodziekan/grupy}" class="btn-cancel">Anuluj</a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+</body>
+</html>
+

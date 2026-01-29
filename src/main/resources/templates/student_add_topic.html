@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska - Zgłoś temat</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a th:href="@{/student/submit}">Zgłoś temat ZPI</a>
+            <a th:href="@{/student/topics}">Moje zgłoszenia</a>
+            <a href="#">Moje konto</a>
+            <a th:href="@{/logout}">Wyloguj</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2 style="font-style: italic;">Zgłoś nowy temat ZPI:</h2>
+
+        <div id="error-box" class="error-box" style="display: none;">
+            Błąd: Wypełnij wszystkie wymagane pola!
+        </div>
+
+        <form id="topicForm" th:action="@{/student/submit}" method="post" class="card2">
+
+            <div class="form-row">
+                <label>Tytuł tematu: <span class="required-mark" id="title-star" style="display: none;">*</span></label>
+                <input type="text" name="topic" id="topic" placeholder="Mój temat ZPI...">
+            </div>
+
+            <div class="form-row">
+                <label>Opis: <span class="required-mark" id="desc-star" style="display: none;">*</span></label>
+                <textarea name="description" id="description" rows="8" placeholder="Opisz swój temat..."></textarea>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" class="btn-submit" style="border: 2px solid #c00; color: #c00; background: #fff;">
+                    Zatwierdź
+                </button>
+                <button type="button" class="btn-cancel" onclick="showCancelModal()">
+                    Anuluj
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<div class="modal-overlay" id="cancelModal">
+    <div class="modal">
+        <h3>Potwierdzenie anulowania</h3>
+        <div class="modal-icon">!</div>
+        <p><strong>Czy na pewno chcesz anulować?</strong></p>
+        <p style="color: #666; font-size: 14px;">Wprowadzone dane zostaną utracone.</p>
+        <div class="modal-buttons">
+            <button class="btn-modal btn-confirm-cancel" onclick="confirmCancel()">Tak, anuluj</button>
+            <button class="btn-modal btn-go-back" onclick="hideCancelModal()">Nie, wróć</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('topicForm').addEventListener('submit', function(e) {
+        var topic = document.getElementById('topic').value.trim();
+        var description = document.getElementById('description').value.trim();
+
+        var hasError = false;
+
+        // Reset styles
+        document.getElementById('topic').classList.remove('field-error');
+        document.getElementById('description').classList.remove('field-error');
+        document.getElementById('title-star').style.display = 'none';
+        document.getElementById('desc-star').style.display = 'none';
+        document.getElementById('error-box').style.display = 'none';
+
+        if (!topic) {
+            document.getElementById('topic').classList.add('field-error');
+            document.getElementById('topic').placeholder = 'Pole wymagane';
+            document.getElementById('title-star').style.display = 'inline';
+            hasError = true;
+        }
+
+        if (!description) {
+            document.getElementById('description').classList.add('field-error');
+            document.getElementById('description').placeholder = 'Pole wymagane';
+            document.getElementById('desc-star').style.display = 'inline';
+            hasError = true;
+        }
+
+        if (hasError) {
+            e.preventDefault();
+            document.getElementById('error-box').style.display = 'block';
+        }
+    });
+
+    function showCancelModal() {
+        document.getElementById('cancelModal').style.display = 'flex';
+    }
+
+    function hideCancelModal() {
+        document.getElementById('cancelModal').style.display = 'none';
+    }
+
+    function confirmCancel() {
+        window.location.href = '/student/main';
+    }
+</script>
+
+</body>
+</html>
+

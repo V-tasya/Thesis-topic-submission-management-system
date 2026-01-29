@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska - Moje zgłoszenia</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a th:href="@{/student/submit}">Zgłoś temat ZPI</a>
+            <a th:href="@{/student/topics}">Moje zgłoszenia</a>
+            <a href="#">Moje konto</a>
+            <a th:href="@{/logout}">Wyloguj</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2>Moje zgłoszenia</h2>
+
+        <div th:each="app : ${topics}" class="card1">
+
+            <div class="thumbnail">
+                <img th:src="@{${app.studentZglaszajacy.zdjecieUrl != null
+                               ? app.studentZglaszajacy.zdjecieUrl
+                               : '/images/default.png'}}"
+                     alt="Zdjęcie autora"
+                     class="thumbnail-img"/>
+            </div>
+
+            <div class="details">
+                <h3 th:text="${app.tytul}">Temat</h3>
+
+                <p>
+                    autor:
+                    <strong th:text="${app.studentZglaszajacy.imie + ' ' + app.studentZglaszajacy.nazwisko}">
+                        Autor
+                    </strong>
+                </p>
+
+                <div class="actions">
+                    <span class="btn btn-info" th:text="${app.status}">
+                        Status zgłoszenia
+                    </span>
+
+                    <a th:href="@{/student/view/{id}(id=${app.id})}" class="btn btn-view" style="text-decoration: none; padding: 5px 10px; background: #eee; border-radius: 4px;">
+                        Zobaczyć
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(topics)}" style="text-align: center; padding: 40px; color: #666;">
+            <p>Nie masz jeszcze żadnych zgłoszeń.</p>
+            <a th:href="@{/student/submit}" style="color: #c00;">
+                Zgłoś nowy temat ZPI
+            </a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

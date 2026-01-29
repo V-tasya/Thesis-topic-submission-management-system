@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a href="#">mail</a>
+            <a th:href="@{/topics/submit}">zgłoś temat</a>
+            <a th:href="@{/topics/all}">zgłoszenia</a>
+            <a href="#">podpisać</a>
+            <a href="#">moje konto</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2>Zgłoszenie tematu:</h2>
+
+        <form th:action="@{/topics/submit}" method="post" class="card2">
+
+            <div class="form-row">
+                <label for="topic">Temat:</label>
+                <input type="text"
+                       id="topic"
+                       name="topic"
+                       maxlength="255"
+                       required
+                       oninvalid="this.setCustomValidity('To pole jest wymagane')"
+                       oninput="this.setCustomValidity('')">
+            </div>
+
+            <div class="form-row">
+                <label for="description">Opis:</label>
+                <textarea id="description"
+                          name="description"
+                          rows="8"
+                          maxlength="5000"
+                          required
+                          oninvalid="this.setCustomValidity('To pole jest wymagane')"
+                          oninput="this.setCustomValidity('')"></textarea>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" class="btn-submit">Zapisz</button>
+                <a class="btn-submit" th:href="@{/topics/all}">Wróć</a>
+            </div>
+        </form>
+    </div>
+</div>
+</body>
+</html>

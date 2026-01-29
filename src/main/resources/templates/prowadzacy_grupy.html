@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska - Lista grup</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <style>
+        .header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .btn-create {
+            padding: 10px 20px;
+            background-color: #fff;
+            border: 2px solid #c00;
+            color: #c00;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn-create:hover {
+            background-color: #fff5f5;
+        }
+        .grupa-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #eee;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border: 1px solid #999;
+        }
+        .grupa-info h3 {
+            margin: 0 0 5px 0;
+        }
+        .grupa-info p {
+            margin: 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .grupa-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-edit, .btn-select {
+            padding: 8px 20px;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+        }
+        .btn-edit {
+            background-color: #fff;
+            border: 1px solid #999;
+            color: #333;
+        }
+        .btn-select {
+            background-color: #fff;
+            border: 2px solid #c00;
+            color: #c00;
+        }
+        .btn-edit:hover {
+            background-color: #f5f5f5;
+        }
+        .btn-select:hover {
+            background-color: #fff5f5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a th:href="@{/prodziekan/grupy}">Grupy zajęciowe</a>
+            <a href="#">Moje konto</a>
+            <a th:href="@{/logout}">Wyloguj</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="header-row">
+            <h2 style="font-style: italic; margin: 0;">Lista grup zajęciowych:</h2>
+            <a th:href="@{/prodziekan/grupy/create}" class="btn-create">Utwórz grupę</a>
+        </div>
+
+        <div th:each="grupa : ${grupy}" class="grupa-card">
+            <div class="grupa-info">
+                <h3 th:text="'Grupa ' + ${grupa.numerGrupy}">Grupa A</h3>
+                <p th:text="'Liczba studentów: ' + ${grupa.liczbaStudentow}">Liczba studentów: 25</p>
+            </div>
+            <div class="grupa-actions">
+                <a th:href="@{/prodziekan/grupy/{id}/edit(id=${grupa.id})}" class="btn-edit">Edytuj</a>
+                <a th:href="@{/prodziekan/grupy/{id}/zpi(id=${grupa.id})}" class="btn-select">Wybierz</a>
+            </div>
+        </div>
+
+        <div th:if="${#lists.isEmpty(grupy)}" style="text-align: center; padding: 40px; color: #666;">
+            <p>Brak grup zajęciowych.</p>
+            <a th:href="@{/prodziekan/grupy/create}" style="color: #c00;">Utwórz pierwszą grupę</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska - Potwierdzenie</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <style>
+        .confirmation-box {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border: 4px solid #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            color: #28a745;
+        }
+        .success-title {
+            color: #28a745;
+            font-size: 24px;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        .info-box {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 350px;
+            text-align: left;
+        }
+        .info-row {
+            display: flex;
+            margin-bottom: 8px;
+        }
+        .info-label {
+            color: #666;
+            width: 180px;
+        }
+        .info-value {
+            font-weight: bold;
+        }
+        .btn-back {
+            padding: 12px 30px;
+            background-color: #fff;
+            border: 2px solid #c00;
+            color: #c00;
+            cursor: pointer;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+        .btn-back:hover {
+            background-color: #fff5f5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a th:href="@{/prodziekan/grupy}">Grupy zajęciowe</a>
+            <a href="#">Moje konto</a>
+            <a th:href="@{/logout}">Wyloguj</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2 style="font-style: italic;">Potwierdzenie:</h2>
+
+        <div class="confirmation-box">
+            <div class="success-icon">✓</div>
+            <div class="success-title">Grupa została utworzona!</div>
+
+            <div class="info-box">
+                <div class="info-row">
+                    <span class="info-label">Nazwa grupy:</span>
+                    <span class="info-value" th:text="'Grupa ' + ${grupa.numerGrupy}">Grupa E</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Maksymalna liczba studentów:</span>
+                    <span class="info-value" th:text="${grupa.liczbaStudentow}">30</span>
+                </div>
+            </div>
+
+            <a th:href="@{/prodziekan/grupy}" class="btn-back">Powrót do listy grup</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

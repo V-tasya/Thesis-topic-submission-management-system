@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska - Zgłoszenia do podpisywania</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a th:href="@{/topics/all}">Strona główna</a>
+            <a th:href="@{/topics/propositions}">zgłoszenia</a>
+        </div>
+    </div>
+    <div class="content">
+        <h2>Podpisywanie tematu</h2>
+
+        <div th:each="app : ${topics}" class="card1">
+
+
+            <div class="thumbnail">
+                <img th:src="${app.pracownikZglaszajacy != null ? app.pracownikZglaszajacy.zdjecieUrl :
+                              (app.studentZglaszajacy != null ? app.studentZglaszajacy.zdjecieUrl : '/images/default.png')}"
+                     th:alt="${app.pracownikZglaszajacy != null ? app.pracownikZglaszajacy.imie + ' ' + app.pracownikZglaszajacy.nazwisko :
+                             (app.studentZglaszajacy != null ? app.studentZglaszajacy.imie + ' ' + app.studentZglaszajacy.nazwisko : 'Autor')}"
+                     class="thumbnail-img"/>
+            </div>
+
+            <div class="details">
+
+                <h3 th:text="${app.tytul}">Temat</h3>
+
+
+                <p>Autor:
+                    <strong th:text="${app.pracownikZglaszajacy != null ? app.pracownikZglaszajacy.imie + ' ' + app.pracownikZglaszajacy.nazwisko :
+                                     (app.studentZglaszajacy != null ? app.studentZglaszajacy.imie + ' ' + app.studentZglaszajacy.nazwisko : 'Nieznany')}">
+                        Autor
+                    </strong>
+                </p>
+
+
+                <p>Status: <span th:text="${app.status}">Status</span></p>
+
+
+                <div class="actions">
+                    <form th:action="@{/topics/signature}" method="post" style="display:inline;">
+                        <input type="hidden" th:name="id" th:value="${app.id}" />
+                        <button type="submit" th:name="newStatus" th:value="podpisany" class="btn btn-success">
+                            Podpisać
+                        </button>
+                    </form>
+                    <a th:href="@{/topics/all}" class="btn btn-view">Wróć</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

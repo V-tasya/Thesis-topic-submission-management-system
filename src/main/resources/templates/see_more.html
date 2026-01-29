@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Temat: ' + ${topic.tytul}">Temat</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <script th:src="@{/js/topic_rejection.js}" defer></script>
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a href="#">mail</a>
+            <a href="#">moje konto</a>
+            <a th:href="@{/main/approve}">wróć</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2 th:text="${topic.tytul}">Tytuł tematu</h2>
+
+        <div class="card1">
+            <div class="thumbnail">
+                <img th:src="@{${topic.pracownikZglaszajacy != null ? topic.pracownikZglaszajacy.zdjecieUrl : topic.studentZglaszajacy != null ? topic.studentZglaszajacy.zdjecieUrl : '/images/default.png'}}"
+                     alt="Zdjęcie autora"
+                     class="thumbnail-img"/>
+            </div>
+
+            <div class="details">
+                <p>
+                    Autor:
+                    <strong th:text="${topic.pracownikZglaszajacy != null ? topic.pracownikZglaszajacy.imie + ' ' + topic.pracownikZglaszajacy.nazwisko :
+                                     topic.studentZglaszajacy != null ? topic.studentZglaszajacy.imie + ' ' + topic.studentZglaszajacy.nazwisko : 'Nieznany'}">
+                        Autor
+                    </strong>
+                </p>
+
+                <p>
+                    Status: <span th:text="${topic.status}">Status</span>
+                </p>
+
+                <p>Opis:</p>
+                <p th:text="${topic.opis}">Treść opisu...</p>
+
+                <div class="actions">
+                    <form th:action="@{/main/submit}" method="post" style="display:inline;">
+                        <input type="hidden" th:name="id" th:value="${topic.id}" />
+                        <button type="submit" th:name="newStatus" th:value="zatwierdzony" class="btn btn-success">Zatwierdź</button>
+                    </form>
+
+                    <button type="button" class="btn btn-info" onclick="showRejectForm()">Odrzuć</button>
+                </div>
+
+                <div id="rejectSection" style="display: none; margin-top: 20px; border: 1px solid #ddd; padding: 15px; border-radius: 8px;">
+                    <p><strong>Podaj powód odrzucenia:</strong></p>
+                    <form id="rejectForm" th:action="@{/main/submit}" method="post">
+                        <input type="hidden" th:name="id" th:value="${topic.id}" />
+                        <input type="hidden" th:name="newStatus" th:value="odrzucony" />
+
+                        <textarea name="komentarz" id="komentarz" rows="4" maxlength="500" style="width: 100%; padding: 10px;" placeholder="Podaj powód odrzucenia"></textarea>
+
+                        <p id="error-msg" style="color: red; display: none; font-size: 0.9em; margin-top: 5px;">
+                            Powód odrzucenia jest wymagany
+                        </p>
+
+                        <button type="submit" class="btn btn-danger" style="margin-top: 10px;">Zapisz i odrzuć</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska - Zgłoszenia do zatwierdzenia</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+
+<div class="page">
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a href="#">mail</a>
+            <a href="#">moje konto</a>
+            <a th:href="@{/main/approve}">wróć</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2>Zatwierdzenie tematu</h2>
+
+        <div th:each="app : ${topics}" class="card1">
+            <div class="thumbnail">
+                <img th:src="@{${app.pracownikZglaszajacy != null ? app.pracownikZglaszajacy.zdjecieUrl : app.studentZglaszajacy != null ? app.studentZglaszajacy.zdjecieUrl : '/images/default.png'}}"
+                     alt="Zdjęcie autora"
+                     class="thumbnail-img"/>
+            </div>
+            <div class="details">
+                <h3 th:text="${app.tytul}">Temat</h3>
+
+                <p>
+                    autor:
+                    <strong th:text="${app.pracownikZglaszajacy != null ?
+                                      app.pracownikZglaszajacy.imie + ' ' + app.pracownikZglaszajacy.nazwisko :
+                                     (app.studentZglaszajacy != null ? app.studentZglaszajacy.imie + ' ' + app.studentZglaszajacy.nazwisko : 'Nieznany')}">
+                        Autor
+                    </strong>
+                </p>
+
+                <div class="actions">
+                    <span class="btn btn-info" th:text="${app.status}">
+                         Status zgłoszenia
+                    </span>
+
+
+
+                    <a class="btn btn-view" th:href="@{/main/view/{id}(id=${app.id})}">
+                        Zobaczyć
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        
+
+    </div>
+</div>
+
+</body>
+</html>

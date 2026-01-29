@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Politechnika Wrocławska - Panel Studenta</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+
+<div class="page">
+
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a th:href="@{/student/submit}">Zgłoś temat ZPI</a>
+            <a th:href="@{/student/topics}">Moje zgłoszenia</a>
+            <a href="#">Moje konto</a>
+            <a th:href="@{/logout}">Wyloguj</a>
+        </div>
+    </div>
+
+    <div class="content">
+
+        <div style="text-align: center; padding: 100px 20px;">
+            <h2 style="font-style: italic; font-size: 28px;">Witaj w systemie zgłoszeń ZPI</h2>
+            <p style="font-size: 16px; color: #555;">Wybierz opcję z menu powyżej</p>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
+

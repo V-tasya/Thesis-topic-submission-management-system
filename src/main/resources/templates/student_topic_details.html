@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Temat: ' + ${topic.tytul}">Temat</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <script th:src="@{/js/topic_rejection.js}" defer></script>
+</head>
+<body>
+
+<div class="page">
+    <div class="header">
+        <div class="logo">Politechnika Wrocławska</div>
+        <div class="menu">
+            <a th:if="${#authorization.expression('hasRole(''PROMOTER'')')}" th:href="@{/topics/all}">Strona główna</a>
+            <a th:if="${#authorization.expression('hasRole(''STUDENT'')')}" th:href="@{/student/main}">Strona główna</a>
+
+            <a th:if="${#authorization.expression('hasRole(''PROMOTER'')')}" th:href="@{/topics/propositions}">zgłoszenia</a>
+            <a th:if="${#authorization.expression('hasRole(''STUDENT'')')}" th:href="@{/student/topics}">Moje zgłoszenia</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <h2 th:text="${topic.tytul}">Tytuł tematu</h2>
+
+        <div class="card1">
+            <div class="thumbnail">
+                <img th:src="@{${topic.pracownikZglaszajacy != null ? topic.pracownikZglaszajacy.zdjecieUrl : topic.studentZglaszajacy != null ? topic.studentZglaszajacy.zdjecieUrl : '/images/default.png'}}"
+                     alt="Zdjęcie autora" class="thumbnail-img"/>
+            </div>
+
+            <div class="details">
+                <p>Autor:
+                    <strong th:text="${topic.studentZglaszajacy != null} ? ${topic.studentZglaszajacy.imie + ' ' + topic.studentZglaszajacy.nazwisko} : 'Moje zgłoszenie'">
+                        Autor
+                    </strong>
+                </p>
+
+                <div th:if="${topic.studentZglaszajacy != null}"
+                     style="margin: 15px 0; padding: 10px; background-color: #f8f9fa; border-left: 4px solid #007bff; border-radius: 4px;">
+                    <p style="margin: 0; font-size: 0.9em; color: #555;">Numer albumu: <strong
+                            th:text="${topic.studentZglaszajacy.numerAlbumu}">-</strong></p>
+                    <p style="margin: 5px 0 0 0; font-size: 0.9em; color: #555;">Email: <strong
+                            th:text="${topic.studentZglaszajacy.email}">-</strong></p>
+                </div>
+
+                <p>Status: <span class="btn-info" style="padding: 2px 8px; border-radius: 4px;"
+                                 th:text="${topic.status}">Status</span></p>
+
+                <p><strong>Opis:</strong></p>
+                <p th:text="${topic.opis}" style="line-height: 1.6; margin-bottom: 25px;">Treść opisu...</p>
+
+                <div th:if="${topic.komentarz != null and !topic.komentarz.isEmpty()}"
+                     style="margin-bottom: 25px; padding: 15px; background-color: #fff3f3; border-left: 5px solid #dc3545; border-radius: 4px;">
+                    <p style="color: #dc3545; font-weight: bold; margin: 0 0 5px 0;">Powód odrzucenia:</p>
+                    <p th:text="${topic.komentarz}" style="margin: 0; font-style: italic;"></p>
+                </div>
+
+                <div th:if="${topic.status.name() == 'zarejestrowany'}" class="actions"
+                     style="margin-top: 20px; display: flex; gap: 10px; align-items: center;">
+
+                    <form th:action="@{/topics/approve/{id}(id=${topic.id})}" method="post" style="margin: 0;">
+                        <button type="submit" class="btn"
+                                style="background-color: #28a745; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">
+                            Zaakceptować
+                        </button>
+                    </form>
+
+                    <button type="button" class="btn" onclick="showRejectForm()"
+                            style="background-color: #dc3545; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer;">
+                        Nie zaakceptować
+                    </button>
+
+                    <a th:href="@{/topics/all}" class="btn btn-view"
+                       style="background-color: #6c757d; text-decoration: none; color: white; padding: 10px 20px; border-radius: 4px; display: inline-block;">Wróć</a>
+                </div>
+
+                <div th:unless="${topic.status.name() == 'zarejestrowany'}" style="margin-top: 20px;">
+
+                </div>
+
+                <div id="rejectSection"
+                     style="display: none; margin-top: 25px; padding: 20px; border: 1px solid #dc3545; border-radius: 8px; background-color: #fffafa;">
+                    <p style="color: #dc3545; font-weight: bold; margin-bottom: 10px;">Podaj powód odrzucenia:</p>
+                    <form id="rejectForm" th:action="@{/topics/reject/{id}(id=${topic.id})}" method="post">
+                        <textarea name="komentarz" id="komentarz" rows="4" maxlength="500"
+                                  style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;"
+                                  placeholder="Wpisz tutaj powód odrzucenia..."></textarea>
+                        <p id="error-msg" style="color: red; display: none; font-size: 0.9em; margin-top: 5px;">Musisz
+                            podać powód</p>
+                        <div style="margin-top: 15px; display: flex; gap: 10px;">
+                            <button type="submit" class="btn"
+                                    style="background-color: #dc3545; color: white; padding: 10px 20px; border: none; border-radius: 4px;">
+                                Zapisz i odrzuć
+                            </button>
+                            <button type="button"
+                                    onclick="document.getElementById('rejectSection').style.display='none'" class="btn"
+                                    style="background-color: #6c757d; color: white; padding: 10px 20px; border: none; border-radius: 4px;">
+                                Anuluj
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
