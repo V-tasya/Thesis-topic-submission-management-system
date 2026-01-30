@@ -11,16 +11,19 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 import java.util.List;
-
+/**
+ * Controller managing promoter's functions such as submission, approval
+ * and management of student proposals.
+ */
 @Controller
 @RequestMapping("/topics")
-public class PromotorTematController {
+public class PromotorController {
     private final TematRepository tematRepository;
     private final PracownikRepository pracownikRepository;
     @Autowired
     private StudentRepository studentRepository;
 
-    public PromotorTematController(TematRepository tematRepository, PracownikRepository pracownikRepository) {
+    public PromotorController(TematRepository tematRepository, PracownikRepository pracownikRepository) {
         this.tematRepository = tematRepository;
         this.pracownikRepository = pracownikRepository;
     }

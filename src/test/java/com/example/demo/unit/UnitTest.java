@@ -1,6 +1,6 @@
 package com.example.demo.unit;
 
-import com.example.demo.controllers.PromotorTematController;
+import com.example.demo.controllers.PromotorController;
 import com.example.demo.models.StatusEnum;
 import com.example.demo.models.Temat;
 import com.example.demo.repositories.TematRepository;
@@ -20,7 +20,7 @@ public class UnitTest {
     @Mock
     private TematRepository testRepository;
     @InjectMocks
-    private PromotorTematController testController;
+    private PromotorController testController;
 
     @Test
     void testApproveTopic(){
@@ -39,7 +39,7 @@ public class UnitTest {
         Temat testTemat = new Temat();
         testTemat.setId(1);
         testTemat.setStatus(StatusEnum.zarejestrowany);
-        String comment = "Недостаточно литературы";
+        String comment = "Nie ma opisu";
 
         when(testRepository.findById(testTemat.getId())).thenReturn(Optional.of(testTemat));
 

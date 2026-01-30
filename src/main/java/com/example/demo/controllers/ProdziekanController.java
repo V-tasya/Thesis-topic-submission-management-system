@@ -11,7 +11,10 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Optional;
-
+/**
+ * Controller for the Vice-Dean responsible for managing student groups
+ * and assigning approved thesis topics to specific classes.
+ */
 @Controller
 @RequestMapping("/prodziekan")
 public class ProdziekanController {

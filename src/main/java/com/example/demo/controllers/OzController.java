@@ -9,16 +9,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
+/**
+ * Controller for the Program Committee (OZ) responsible for reviewing, commenting on, and officially approving pending thesis topics.
+ */
 @Controller
 @RequestMapping("/main")
-public class OzApproveController {
+public class OzController {
     private final TematRepository tematRepository;
     private final PracownikRepository pracownikRepository;
     @Autowired
     private StudentRepository studentRepository;
 
-    public OzApproveController(TematRepository tematRepository, PracownikRepository pracownikRepository) {
+    public OzController(TematRepository tematRepository, PracownikRepository pracownikRepository) {
         this.tematRepository = tematRepository;
         this.pracownikRepository = pracownikRepository;
     }

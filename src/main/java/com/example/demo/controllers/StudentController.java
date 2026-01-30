@@ -11,14 +11,17 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-
+/**
+ * Controller that manages students functions,
+ * allowing them to track their submitted thesis topics and propose new ones.
+ */
 @Controller
 @RequestMapping("/student")
-public class StudentTematController {
+public class StudentController {
     private final TematRepository tematRepository;
     private final StudentRepository studentRepository;
 
-    public StudentTematController(TematRepository tematRepository, StudentRepository studentRepository) {
+    public StudentController(TematRepository tematRepository, StudentRepository studentRepository) {
         this.tematRepository = tematRepository;
         this.studentRepository = studentRepository;
     }

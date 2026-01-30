@@ -10,6 +10,10 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
+/**
+ * Security configuration class that defines authentication rules,
+ * role-based access control, and user credentials.
+ */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {

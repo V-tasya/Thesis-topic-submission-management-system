@@ -7,7 +7,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-
+/**
+ * Repository interface for Topic entities,
+ * featuring specialized query methods for filtering thesis topics by status and student association.
+ */
 @Repository
 public interface TematRepository extends JpaRepository<Temat, Integer> {
     List<Temat> findByStatus(StatusEnum status);
